@@ -65,7 +65,6 @@ The open-source project I'm P.I.C of at VinRobotics - bringing Vision-Language-A
 
 - 2026-10-28: Reviewer for [ICRA 2027](https://2027.ieee-icra.org/), the IEEE International Conference on Robotics and Automation, held in Seoul on May 24-28, 2027.
 - 2026-10-18: Released [ggml-compiler](https://github.com/khanhnd61-vr/ggml-compiler), compiling PyTorch and ONNX models into ggml programs that run on CPU and CUDA without Python.
-- 2026-09-16: Deployed VLA in real-time on Raspberry Pi with [vla.simd](https://vla-simd.github.io/).
 - 2026-08-11: Speaker at [SOICT Summer School 2026](https://soict.hust.edu.vn/summer-school) hosted by Hanoi University of Science and Technology, topic [Edge AI in Robotics](https://khanhnd61-vr.github.io/modelopt101/).
 - 2026-04: Edge AI Engineer at VinRobotics, developing an auto-compiling runtime engine for VLA models deployed on edge devices.
 - 2024-04: AI Software Engineer at Aim Future, developing a neural network compiler for the LG NPU.

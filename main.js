@@ -107,33 +107,83 @@ if (bench && window.BENCH_DATA) {
   setEngine(engine);
 }
 
-// Coding agent benchmark: pick a model; show how it did on the SDK build from agent-data.js,
-// with every model's time as bars (green success, red failed).
+// Coding agent benchmark: pick a benchmark and a model, from agent-data.js. Build SDK is our own run
+// (bars: model time, green success, red failed); the other benchmarks show each maker's published
+// score (bars: score, highest first; models with no published score last).
 const agent = document.querySelector('[data-agent]');
 if (agent && window.AGENT_DATA) {
-  const { models } = window.AGENT_DATA;
+  const { benchmarks, models } = window.AGENT_DATA;
   const out = (k) => agent.querySelector(`[data-agent-out="${k}"]`);
+  const benchSel = agent.querySelector('[data-agent-bench]');
   const modelSel = agent.querySelector('[data-agent-model]');
   const pad = (n) => String(n).padStart(2, '0');
   const dur = (s) => (s < 3600
     ? `${Math.floor(s / 60)}m ${pad(s % 60)}s`
     : `${Math.floor(s / 3600)}h ${pad(Math.round((s % 3600) / 60))}m`);
-  const byTime = [...models].sort((x, y) => x.modelTime - y.modelTime);
-  const max = byTime[byTime.length - 1].modelTime;
-
   const label = (m) => (m.star ? `${m.name} ★` : m.name);
+  const setText = (k, text, cls = []) => {
+    const el = out(k);
+    el.textContent = text;
+    ['is-fail', 'is-na', 'is-text'].forEach((c) => el.classList.toggle(c, cls.includes(c)));
+    return el;
+  };
+
+  benchSel.replaceChildren(...benchmarks.map((b) => new Option(b.name, b.id)));
+  benchSel.value = 'sdk';
   modelSel.replaceChildren(...models.map((m) => new Option(label(m), m.id)));
   modelSel.value = 'qwen38';
 
+  // One bar list per benchmark: [model, bar fraction 0-1, value text, extra class]
+  const rowsFor = (bm) => {
+    if (bm.id === 'sdk') {
+      const max = Math.max(...models.map((x) => x.modelTime));
+      return [...models].sort((x, y) => x.modelTime - y.modelTime)
+        .map((x) => [x, x.modelTime / max, dur(x.modelTime), x.built ? '' : 'is-fail']);
+    }
+    const score = (x) => x.scores?.[bm.id]?.score ?? -1;
+    return [...models].sort((x, y) => score(y) - score(x))
+      .map((x) => (score(x) < 0 ? [x, 0, 'n/a', ''] : [x, score(x) / 100, `${score(x).toFixed(1)}%`, '']));
+  };
+
   const render = () => {
+    const bm = benchmarks.find((x) => x.id === benchSel.value);
     const m = models.find((x) => x.id === modelSel.value);
-    const result = out('result');
-    result.textContent = m.built ? 'Success' : 'Failed';
-    result.classList.toggle('is-fail', !m.built);
-    out('time').textContent = dur(m.modelTime);
-    out('toolsub').textContent = `+ ${dur(m.toolTime)} tools`;
-    out('hints').textContent = m.hints;
-    out('prompts').textContent = `${m.prompts} prompt${m.prompts === 1 ? '' : 's'}`;
+    out('verdict').textContent = bm.verdict;
+    out('task').textContent = bm.task;
+
+    if (bm.id === 'sdk') {
+      out('label1').textContent = 'Result';
+      out('label2').textContent = 'Model time';
+      out('label3').textContent = 'Hints';
+      setText('result', m.built ? 'Success' : 'Failed', m.built ? [] : ['is-fail']);
+      out('resultsub').textContent = '';
+      setText('time', dur(m.modelTime));
+      out('toolsub').textContent = `+ ${dur(m.toolTime)} tools`;
+      setText('hints', m.hints);
+      out('prompts').textContent = `${m.prompts} prompt${m.prompts === 1 ? '' : 's'}`;
+      out('barslabel').textContent = 'Model time, every model';
+      out('legend').hidden = false;
+    } else {
+      const r = m.scores?.[bm.id];
+      out('label1').textContent = 'Score';
+      out('label2').textContent = 'Harness';
+      out('label3').textContent = 'Source';
+      setText('result', r ? `${r.score.toFixed(1)}%` : 'n/a', r ? [] : ['is-na']);
+      out('resultsub').textContent = r ? r.note : 'not published by the maker';
+      setText('time', r ? r.harness : '-', ['is-text']);
+      out('toolsub').textContent = '';
+      const src = setText('hints', '', ['is-text']);
+      if (r) {
+        const a = document.createElement('a');
+        a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `${r.source} ↗`;
+        src.append(a);
+      } else {
+        src.textContent = '-';
+      }
+      out('prompts').textContent = '';
+      out('barslabel').textContent = 'Published score, every model';
+      out('legend').hidden = true;
+    }
     out('backend').textContent = m.backend;
     out('quant').textContent = m.quant;
     out('context').textContent = m.context;
@@ -142,16 +192,16 @@ if (agent && window.AGENT_DATA) {
 
     const bars = out('bars');
     const scroll = bars.scrollTop;
-    bars.replaceChildren(...byTime.map((x) => {
+    bars.replaceChildren(...rowsFor(bm).map(([x, frac, text, cls]) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = [x.id === m.id ? 'is-current' : '', x.built ? '' : 'is-fail'].join(' ').trim();
-      b.setAttribute('aria-label', `${x.name}: ${dur(x.modelTime)}, ${x.built ? 'success' : 'failed'}`);
+      b.className = [x.id === m.id ? 'is-current' : '', cls].join(' ').trim();
+      b.setAttribute('aria-label', `${x.name}: ${text}${cls ? ', failed' : ''}`);
       b.innerHTML = '<span class="dev"></span><span class="track"><span class="fill"></span></span><span class="ms"></span>';
       b.querySelector('.dev').textContent = label(x);
-      b.querySelector('.fill').style.width = `${Math.max(2, (x.modelTime / max) * 100)}%`;
-      b.querySelector('.ms').textContent = dur(x.modelTime);
+      b.querySelector('.fill').style.width = frac > 0 ? `${Math.max(2, frac * 100)}%` : '0';
+      b.querySelector('.ms').textContent = text;
       b.addEventListener('click', () => { modelSel.value = x.id; render(); });
       li.append(b);
       return li;
@@ -159,6 +209,7 @@ if (agent && window.AGENT_DATA) {
     bars.scrollTop = scroll;
   };
 
+  benchSel.addEventListener('change', render);
   modelSel.addEventListener('change', render);
   render();
 }

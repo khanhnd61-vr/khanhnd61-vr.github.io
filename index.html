@@ -184,28 +184,35 @@
           <div class="bench__bar">
             <span class="bench__dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="bench__name">local AI coding agent</span>
-            <span class="agent__hw">2&times; RTX 3090</span>
+            <span class="agent__tags"><span class="agent__hw">OpenCode</span><span class="agent__hw">2&times; RTX 3090</span></span>
           </div>
 
           <div class="bench__body">
-            <label class="bench__field">
-              <span class="bench__label">Model</span>
-              <select data-agent-model></select>
-            </label>
+            <div class="bench__inputs">
+              <label class="bench__field">
+                <span class="bench__label">Benchmark</span>
+                <select data-agent-bench></select>
+              </label>
+              <label class="bench__field">
+                <span class="bench__label">Model</span>
+                <select data-agent-model></select>
+              </label>
+            </div>
 
             <div class="bench__result" aria-live="polite">
               <div class="bench__perf">
                 <div class="bench__stat bench__stat--main">
-                  <span class="bench__label">Result</span>
+                  <span class="bench__label" data-agent-out="label1">Result</span>
                   <span class="bench__value" data-agent-out="result"></span>
+                  <span class="bench__sub" data-agent-out="resultsub"></span>
                 </div>
                 <div class="bench__stat">
-                  <span class="bench__label">Model time</span>
+                  <span class="bench__label" data-agent-out="label2">Model time</span>
                   <span class="bench__value" data-agent-out="time"></span>
                   <span class="bench__sub" data-agent-out="toolsub"></span>
                 </div>
                 <div class="bench__stat">
-                  <span class="bench__label">Hints</span>
+                  <span class="bench__label" data-agent-out="label3">Hints</span>
                   <span class="bench__value" data-agent-out="hints"></span>
                   <span class="bench__sub" data-agent-out="prompts"></span>
                 </div>
@@ -221,11 +228,14 @@
             </div>
 
             <div class="bench__compare">
-              <span class="bench__label">Model time, every model &middot; <span class="agent__key">success</span> <span class="agent__key agent__key--fail">failed</span></span>
+              <span class="bench__label"><span data-agent-out="barslabel">Model time, every model</span><span data-agent-out="legend"> &middot; <span class="agent__key">success</span> <span class="agent__key agent__key--fail">failed</span></span></span>
               <ul class="bench__bars" data-agent-out="bars"></ul>
             </div>
 
-            <p class="bench__note agent__task">Task: Builds a firmware of an embedded Linux SDK (MDM9607, Yocto, kernel 4.14) in at most 10 prompts.</p>
+            <div class="bench__note agent__foot">
+              <p data-agent-out="task"></p>
+              <p class="agent__verdict" data-agent-out="verdict"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -237,7 +247,6 @@
       <ul class="news">
         <li><time datetime="2026-10-28">Oct 2026</time><span>Reviewer for <a href="https://2027.ieee-icra.org/" target="_blank" rel="noopener">ICRA 2027</a>, the IEEE International Conference on Robotics and Automation, held in Seoul on May 24-28, 2027.</span></li>
         <li><time datetime="2026-10-18">Oct 2026</time><span>Released <a href="https://github.com/khanhnd61-vr/ggml-compiler" target="_blank" rel="noopener">ggml-compiler</a>, compiling PyTorch and ONNX models into ggml programs that run on CPU and CUDA without Python.</span></li>
-        <li><time datetime="2026-09-16">Sep 2026</time><span>Deployed VLA in real-time on Raspberry Pi with <a href="https://vla-simd.github.io/" target="_blank" rel="noopener">vla.simd</a>.</span></li>
         <li><time datetime="2026-08-11">Aug 2026</time><span>Speaker at <a href="https://soict.hust.edu.vn/summer-school" target="_blank" rel="noopener">SOICT Summer School 2026</a> hosted by Hanoi University of Science and Technology, topic <a href="https://khanhnd61-vr.github.io/modelopt101/" target="_blank" rel="noopener">Edge AI in Robotics</a>.</span></li>
         <li><time datetime="2026-04">Apr 2026</time><span>Edge AI Engineer at VinRobotics, developing an auto-compiling runtime engine for VLA models deployed on edge devices.</span></li>
         <li><time datetime="2024-04">Apr 2024</time><span>AI Software Engineer at Aim Future, developing a neural network compiler for the LG NPU.</span></li>
@@ -341,7 +350,6 @@ The open-source project I'm P.I.C of at VinRobotics - bringing Vision-Language-A
 
 - 2026-10-28: Reviewer for [ICRA 2027](https://2027.ieee-icra.org/), the IEEE International Conference on Robotics and Automation, held in Seoul on May 24-28, 2027.
 - 2026-10-18: Released [ggml-compiler](https://github.com/khanhnd61-vr/ggml-compiler), compiling PyTorch and ONNX models into ggml programs that run on CPU and CUDA without Python.
-- 2026-09-16: Deployed VLA in real-time on Raspberry Pi with [vla.simd](https://vla-simd.github.io/).
 - 2026-08-11: Speaker at [SOICT Summer School 2026](https://soict.hust.edu.vn/summer-school) hosted by Hanoi University of Science and Technology, topic [Edge AI in Robotics](https://khanhnd61-vr.github.io/modelopt101/).
 - 2026-04: Edge AI Engineer at VinRobotics, developing an auto-compiling runtime engine for VLA models deployed on edge devices.
 - 2024-04: AI Software Engineer at Aim Future, developing a neural network compiler for the LG NPU.
