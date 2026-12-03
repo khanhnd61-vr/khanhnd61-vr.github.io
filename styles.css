@@ -112,9 +112,8 @@ h2 { font-size: 1.3rem; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1p
 
 /* ---------- News: date column + text ---------- */
 .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-/* News and Quick Access share one left column (wide enough for "Efficient VLA Survey"), set in the same mono */
 .news li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; }
-.news time, .news--links a { font: 500 .85rem/1.85 var(--font-mono); color: var(--support); }
+.news time { font: 500 .85rem/1.85 var(--font-mono); color: var(--support); }
 
 /* ---------- Footer ---------- */
 /* The bottom padding keeps the footer clear of the fixed Human / Agent toggle */
