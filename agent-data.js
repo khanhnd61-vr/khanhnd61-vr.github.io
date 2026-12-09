@@ -147,5 +147,11 @@ window.AGENT_DATA = {
         verified: { score: 77.0, harness: 'not stated', note: 'this 1-bit build; 81.2 full', source: 'ISTA-DASLab card', url: 'https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF' },
       },
     },
+    {
+      id: 'qwen4', name: 'Qwen4-35B-A3B', org: 'Alibaba (Qwen)', size: '35B-A3B',
+      built: true, result: '4,028 / 4,028 tasks', modelTime: 5940, toolTime: 7140, hints: 1, prompts: 2,
+      compactions: 2, toolCalls: 667, speed: 53.4,
+      backend: 'llama.cpp', quant: 'UD-Q8_K_XL', context: '262k', vram: '46+24 GiB',
+    },
   ],
 };

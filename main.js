@@ -1,8 +1,5 @@
 // Small, effective interactions.
 
-// Current year in footer
-document.getElementById('year').textContent = new Date().getFullYear();
-
 // Latency explorer: pick an engine, model and device; show that model's config
 // and the measured latency / memory from bench-data.js.
 const bench = document.querySelector('[data-bench]');
